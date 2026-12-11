@@ -76,17 +76,19 @@ The following settings control tracing limits and attributes:
    * - ``OTEL_RESOURCE_ATTRIBUTES``
      - Comma-separated list of resource attributes added to every reported span. For example, ``key1=val1,key2=val2``. 
    * - ``OTEL_SPAN_ATTRIBUTE_COUNT_LIMIT``
-     - Maximum number of attributes per span. The default value is unlimited.
+     - Maximum number of attributes per span. The default value is ``128``.
    * - ``OTEL_EVENT_ATTRIBUTE_COUNT_LIMIT``
-     - Maximum number of attributes per event. The default value is unlimited.
+     - Maximum number of attributes per event. The default value is ``128``.
    * - ``OTEL_LINK_ATTRIBUTE_COUNT_LIMIT``
-     - Maximum number of attributes per link. The default value is unlimited.
+     - Maximum number of attributes per link. The default value is ``128``.
    * - ``OTEL_SPAN_EVENT_COUNT_LIMIT``
-     - Maximum number of events per span. The default value is unlimited.
+     - Maximum number of events per span. The default value is ``128``.
    * - ``OTEL_SPAN_LINK_COUNT_LIMIT``
-     - Maximum number of links per span. The default value is ``1000``.
+     - Maximum number of links per span. The default value is ``128``.
    * - ``OTEL_SPAN_ATTRIBUTE_VALUE_LENGTH_LIMIT``
      - Maximum length of strings for span attribute values. Values larger than the limit are truncated. The default value is ``12000``.
+
+The count limits default to ``128`` starting in version 1.37.0. In version 1.36.0, the default was ``1000`` links per span and unlimited counts for the other four limits. The SDK drops excess attributes, events, and links. If your application needs to retain more span data, set the corresponding environment variable to a finite count that fits your workload.
 
 .. _trace-exporters-settings-go:
 

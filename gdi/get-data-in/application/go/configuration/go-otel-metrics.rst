@@ -20,54 +20,40 @@ The following runtime metrics are automatically collected and exported:
 
 .. list-table:: 
    :header-rows: 1
-   :widths: 40 10 50
+   :widths: 35 25 40
    :width: 100%
 
    * - Metric
      - Type
      - Description
-   * - ``process.runtime.go.cgo.calls`` (Experimental)
-     - Gauge
-     - Number of cgo calls made by the current process.
-   * - ``process.runtime.go.gc.count`` (Experimental)
+   * - ``go.config.gogc``
+     - Up-down counter
+     - Heap growth target percentage for garbage collection.
+   * - ``go.goroutine.count``
+     - Up-down counter
+     - Number of live goroutines.
+   * - ``go.memory.allocated``
      - Cumulative counter
-     - Number of completed garbage collection cycles
-   * - ``process.runtime.go.gc.pause_ns`` (Experimental)
-     - Cumulative counter (histogram)
-     - Amount of nanoseconds in GC stop-the-world pauses
-   * - ``process.runtime.go.gc.pause_total_ns`` (Experimental)
+     - Cumulative bytes allocated to the heap.
+   * - ``go.memory.allocations``
      - Cumulative counter
-     - Cumulative nanoseconds in GC stop-the-world pauses since the program started
-   * - ``process.runtime.go.goroutines`` (Experimental)
-     - Gauge
-     - Number of goroutines that currently exist
-   * - ``process.runtime.go.lookups`` (Experimental)
-     - Cumulative counter
-     - Number of pointer lookups performed by the runtime
-   * - ``process.runtime.go.mem.heap_alloc`` (Experimental)
-     - Gauge
-     - Bytes of allocated heap objects
-   * - ``process.runtime.go.mem.heap_idle`` (Experimental)
-     - Gauge
-     - Bytes in idle (unused) spans
-   * - ``process.runtime.go.mem.heap_inuse`` (Experimental)
-     - Gauge
-     -  Bytes in in-use spans
-   * - ``process.runtime.go.mem.heap_objects`` (Experimental)
-     - Gauge
-     - Number of allocated heap objects
-   * - ``process.runtime.go.mem.heap_released`` (Experimental)
-     - Gauge
-     - Bytes of idle spans whose physical memory has been returned to the OS
-   * - ``process.runtime.go.mem.heap_sys`` (Experimental)
-     - Gauge
-     - Bytes of heap memory obtained from the OS
-   * - ``process.runtime.go.mem.live_objects`` (Experimental)
-     - Gauge
-     - Number of live objects is the number of cumulative Mallocs - Frees 
-   * - ``process.runtime.uptime`` (Experimental)
-     - Cumulative counter
-     -  Milliseconds since application was initialized 
+     - Cumulative number of heap allocations.
+   * - ``go.memory.gc.goal``
+     - Up-down counter
+     - Target heap size in bytes for the end of the garbage collection cycle.
+   * - ``go.memory.limit``
+     - Up-down counter
+     - Go runtime memory limit in bytes, when configured.
+   * - ``go.memory.used``
+     - Up-down counter
+     - Memory used by the Go runtime in bytes.
+   * - ``go.processor.limit``
+     - Up-down counter
+     - Maximum number of operating system threads that can execute Go code at the same time.
+
+To collect ``go.cpu.time`` or ``go.memory.gc.cycles``, add the metric names to the comma-separated ``OTEL_GO_X_RUNTIME_METRICS_OPTIN`` environment variable.
+
+Version 1.37.0 removes the legacy runtime metrics and the ``OTEL_GO_X_DEPRECATED_RUNTIME_METRICS`` environment variable. Update dashboards and detectors that use the legacy names. For example, use ``go.goroutine.count`` in place of ``process.runtime.go.goroutines``.
 
 .. _golang-otel-pool-metrics:
 
